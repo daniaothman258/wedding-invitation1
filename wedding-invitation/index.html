@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#d7c3a0">
+<meta name="description" content="دعوة زفاف محمد و أسيل ">
+<title>محمد & أسيل | دعوة زفاف</title>
+
+<!-- =========================
+     GOOGLE FONTS
+     ========================= -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600&family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   1. GLOBAL VARIABLES
+   ========================================================= */
+:root{
+  --ivory:#fbf6e9;
+  --paper:#f7efdd;
+  --cream:#f3e6ca;
+  --champagne:#e5d1a7;
+  --gold:#b08a43;
+  --gold-dark:#8d682c;
+  --olive:#8d9b79;
+  --olive-dark:#69785c;
+  --brown:#8a6a3b;
+  --ink:#5e503e;
+  --white:#fffdf8;
+  --shadow:0 25px 70px rgba(77,56,26,.18);
+  --radius:22px;
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --arabic:"Amiri","Cairo",serif;
+  --sans:"Cairo",Arial,sans-serif;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:#c39d64;
+  color:var(--ink);
+  font-family:var(--sans);
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+
+/* Paper texture without external assets */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:999;
+  opacity:.13;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(126,91,39,.16) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 70% 60%, rgba(126,91,39,.10) 0 1px, transparent 1.5px);
+  background-size:17px 19px,23px 21px;
+  mix-blend-mode:multiply;
+}
+
+/* =========================================================
+   2. DECORATIVE FLORALS
+   ========================================================= */
+.flower-cluster{
+  position:absolute;
+  width:260px;
+  height:210px;
+  pointer-events:none;
+  z-index:1;
+  opacity:.95;
+}
+.flower-cluster::before,
+.flower-cluster::after{
+  content:"";
+  position:absolute;
+  width:125px;
+  height:125px;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #e7c985 0 8%, transparent 9%),
+    radial-gradient(ellipse at 50% 15%, #fffdf7 0 22%, transparent 23%),
+    radial-gradient(ellipse at 85% 38%, #f5edda 0 22%, transparent 23%),
+    radial-gradient(ellipse at 68% 82%, #fffdf7 0 22%, transparent 23%),
+    radial-gradient(ellipse at 20% 78%, #f5edda 0 22%, transparent 23%),
+    radial-gradient(ellipse at 15% 38%, #fffdf7 0 22%, transparent 23%);
+  filter:drop-shadow(0 8px 10px rgba(117,85,39,.12));
+}
+.flower-cluster::before{top:0;right:0}
+.flower-cluster::after{top:38px;right:92px;transform:scale(.7)}
+.flower-cluster .leaf{
+  position:absolute;
+  width:65px;height:26px;
+  border-radius:100% 0;
+  background:linear-gradient(135deg,#b7c1a2,#7f906c);
+  transform:rotate(-28deg);
+}
+.flower-cluster .leaf:nth-child(1){right:120px;top:8px}
+.flower-cluster .leaf:nth-child(2){right:70px;top:65px;transform:rotate(32deg)}
+.flower-cluster .leaf:nth-child(3){right:8px;top:112px;transform:rotate(-12deg)}
+.flower-cluster .leaf:nth-child(4){right:150px;top:115px;transform:rotate(48deg)}
+
+.flower-tl{top:0;right:0;transform:rotate(0deg)}
+.flower-tr{top:0;left:0;transform:scaleX(-1)}
+.flower-bl{bottom:0;right:0;transform:scaleY(-1)}
+.flower-br{bottom:0;left:0;transform:scale(-1)}
+
+.gold-arch{
+  position:absolute;
+  width:68%;
+  height:75%;
+  left:16%;
+  top:12%;
+  border:1px solid rgba(176,138,67,.5);
+  border-bottom:0;
+  border-radius:50% 50% 0 0;
+  pointer-events:none;
+}
+.gold-arch::after{
+  content:"";
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(176,138,67,.22);
+  border-bottom:0;
+  border-radius:50% 50% 0 0;
+}
+
+/* =========================================================
+   3. INTRO / COVER
+   ========================================================= */
+#intro{
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:grid;
+  place-items:center;
+  padding:18px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,248,224,.35), transparent 35%),
+    linear-gradient(135deg,#8d6b3b,#b38b4c 45%,#8f6d3c);
+  transition:opacity 1s ease, visibility 1s ease;
+}
+#intro.hidden{opacity:0;visibility:hidden;pointer-events:none}
+
+.intro-blur{
+  position:absolute;
+  inset:8%;
+  background:rgba(255,248,230,.15);
+  filter:blur(22px);
+  border-radius:50%;
+}
+.invitation-card{
+  position:relative;
+  width:min(92vw,720px);
+  min-height:min(78vh,620px);
+  padding:70px 28px 48px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.9),transparent 55%),
+    linear-gradient(145deg,#fffdf6,#f4e8d0);
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:8px;
+  box-shadow:0 35px 100px rgba(60,38,10,.28);
+}
+.intro-card-label{
+  position:relative;
+  z-index:3;
+  color:var(--gold-dark);
+  font-size:14px;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  margin-bottom:18px;
+}
+.intro-names{
+  position:relative;
+  z-index:3;
+  font-family:var(--arabic);
+  color:#8b6b3d;
+  font-size:clamp(42px,8vw,72px);
+  line-height:1.15;
+  margin:0;
+}
+.intro-amp{
+  font-family:var(--serif);
+  color:var(--gold);
+  font-size:34px;
+  margin:8px 0;
+}
+.intro-date{
+  position:relative;
+  z-index:3;
+  font-family:var(--serif);
+  font-size:23px;
+  color:#8c6b3c;
+  margin:20px 0 6px;
+}
+.intro-note{
+  position:relative;
+  z-index:3;
+  font-family:var(--arabic);
+  font-size:18px;
+  color:#907550;
+}
+.open-btn{
+  position:relative;
+  z-index:4;
+  margin-top:25px;
+  width:115px;height:54px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,#b7904b,#8e682e);
+  color:#fffdf7;
+  box-shadow:0 10px 28px rgba(125,88,34,.25);
+  transition:.35s ease;
+}
+.open-btn:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(125,88,34,.35)}
+.open-btn span{display:inline-block;animation:arrow 1.7s infinite}
+@keyframes arrow{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+
+/* =========================================================
+   4. SITE SHELL
+   ========================================================= */
+.site{
+  width:min(100%,980px);
+  margin:0 auto;
+  background:var(--ivory);
+  box-shadow:0 0 100px rgba(46,31,10,.2);
+  position:relative;
+}
+section{
+  position:relative;
+  min-height:100vh;
+  padding:110px 24px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 50% 20%,rgba(255,255,255,.7),transparent 32%),
+    linear-gradient(180deg,#fbf6e9,#f6edd9 70%,#fbf7ed);
+}
+.section-inner{
+  position:relative;
+  z-index:5;
+  width:min(100%,760px);
+  margin:auto;
+}
+.eyebrow{
+  text-align:center;
+  font-family:var(--serif);
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:13px;
+  color:var(--gold-dark);
+  margin-bottom:12px;
+}
+.section-title{
+  text-align:center;
+  margin:0 0 28px;
+  font-family:var(--arabic);
+  font-size:clamp(34px,6vw,52px);
+  font-weight:400;
+  color:#7e6035;
+}
+.ornament{
+  width:180px;
+  height:18px;
+  margin:0 auto 35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  color:var(--gold);
+}
+.ornament::before,.ornament::after{
+  content:"";
+  height:1px;
+  width:65px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+.ornament::after{transform:rotate(180deg)}
+.ornament span{font-size:16px}
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+.hero{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+}
+.hero-content{max-width:700px}
+.hero-kicker{
+  font-family:var(--arabic);
+  font-size:20px;
+  color:#9b7a4a;
+  margin-bottom:18px;
+}
+.hero-names{
+  font-family:var(--arabic);
+  color:#7d5e34;
+  font-size:clamp(58px,11vw,110px);
+  line-height:1.02;
+  margin:0;
+  font-weight:400;
+}
+.hero-amp{
+  font-family:var(--serif);
+  font-size:50px;
+  color:var(--gold);
+  line-height:1;
+  margin:4px 0;
+}
+.hero-sub{
+  font-family:var(--serif);
+  color:#a08354;
+  letter-spacing:6px;
+  font-size:15px;
+  margin-top:25px;
+}
+.scroll-hint{
+  position:absolute;
+  bottom:34px;
+  left:50%;
+  transform:translateX(-50%);
+  color:#9a7a4b;
+  font-size:12px;
+  letter-spacing:2px;
+}
+.scroll-hint::after{
+  content:"";
+  display:block;
+  width:1px;height:35px;
+  background:var(--gold);
+  margin:9px auto 0;
+  animation:scrollLine 1.8s infinite;
+}
+@keyframes scrollLine{0%,100%{transform:scaleY(.5);transform-origin:top}50%{transform:scaleY(1)}}
+
+/* =========================================================
+   6. DETAILS
+   ========================================================= */
+.details-box{
+  position:relative;
+  max-width:620px;
+  margin:auto;
+  padding:55px 28px;
+  text-align:center;
+  border:1px solid rgba(176,138,67,.65);
+  background:rgba(255,252,244,.5);
+}
+.details-box::before,.details-box::after{
+  content:"";
+  position:absolute;
+  width:55px;height:55px;
+  border:1px solid var(--gold);
+}
+.details-box::before{top:-1px;right:-1px;border-left:0;border-bottom:0}
+.details-box::after{bottom:-1px;left:-1px;border-right:0;border-top:0}
+.date-large{
+  font-family:var(--serif);
+  font-size:clamp(64px,13vw,105px);
+  line-height:.9;
+  color:#866638;
+}
+.date-month{
+  font-family:var(--arabic);
+  font-size:28px;
+  color:#98794c;
+  margin:12px 0;
+}
+.date-day{
+  font-family:var(--serif);
+  letter-spacing:4px;
+  font-size:16px;
+  color:#9d8158;
+}
+.info-row{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:30px;
+  flex-wrap:wrap;
+}
+.info-item{
+  min-width:120px;
+  padding:13px 18px;
+  border-right:1px solid rgba(176,138,67,.35);
+}
+.info-item:first-child{border-right:0}
+.info-item strong{
+  display:block;
+  font-family:var(--arabic);
+  font-size:20px;
+  font-weight:400;
+  color:#7c5e38;
+}
+.info-item span{
+  font-family:var(--serif);
+  font-size:13px;
+  color:#a18660;
+}
+
+/* =========================================================
+   7. COUNTDOWN
+   ========================================================= */
+.countdown{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  max-width:650px;
+  margin:35px auto 0;
+}
+.count-item{
+  text-align:center;
+  padding:16px 8px;
+  border-top:1px solid rgba(176,138,67,.35);
+  border-bottom:1px solid rgba(176,138,67,.35);
+}
+.count-num{
+  display:block;
+  font-family:var(--serif);
+  font-size:clamp(32px,6vw,54px);
+  color:#896a3d;
+}
+.count-label{
+  font-size:11px;
+  color:#a08762;
+  letter-spacing:1px;
+}
+
+/* =========================================================
+   8. STORY
+   ========================================================= */
+.story-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:28px;
+  align-items:center;
+}
+.story-photo{
+  min-height:460px;
+  background:
+    linear-gradient(rgba(170,139,91,.1),rgba(170,139,91,.1)),
+    url("couple-main.jpg") center/cover no-repeat;
+  border:8px solid rgba(255,255,255,.55);
+  box-shadow:var(--shadow);
+}
+.story-text{
+  padding:20px;
+  text-align:right;
+}
+.story-text p{
+  font-family:var(--arabic);
+  font-size:19px;
+  line-height:2.1;
+  color:#786448;
+}
+.quote{
+  font-family:var(--serif);
+  font-size:26px;
+  line-height:1.4;
+  color:#9a7846;
+  margin:30px 0;
+}
+
+/* =========================================================
+   9. GALLERY
+   ========================================================= */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  gap:10px;
+}
+.gallery-item{
+  position:relative;
+  border:0;
+  padding:0;
+  overflow:hidden;
+  background:#eadcc2;
+  min-height:190px;
+}
+.gallery-item:nth-child(1){grid-column:span 7;grid-row:span 2}
+.gallery-item:nth-child(2){grid-column:span 5}
+.gallery-item:nth-child(3){grid-column:span 5}
+.gallery-item:nth-child(4){grid-column:span 5}
+.gallery-item:nth-child(5){grid-column:span 7}
+.gallery-item img{
+  width:100%;height:100%;display:block;
+  object-fit:cover;
+  transition:transform .8s ease,filter .8s ease;
+}
+.gallery-item:hover img{transform:scale(1.05);filter:brightness(.92)}
+.gallery-caption{
+  position:absolute;
+  inset:auto 0 0;
+  padding:12px;
+  color:#fff;
+  background:linear-gradient(transparent,rgba(30,20,8,.55));
+  opacity:0;
+  transition:.35s;
+}
+.gallery-item:hover .gallery-caption{opacity:1}
+
+/* =========================================================
+   10. EVENTS
+   ========================================================= */
+.events{
+  max-width:640px;
+  margin:auto;
+}
+.event{
+  position:relative;
+  display:grid;
+  grid-template-columns:75px 1fr;
+  gap:20px;
+  padding:25px 0;
+  border-bottom:1px solid rgba(176,138,67,.28);
+}
+.event-icon{
+  width:62px;height:62px;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  display:grid;place-items:center;
+  color:var(--gold-dark);
+  font-size:22px;
+  background:rgba(255,255,255,.35);
+}
+.event h3{
+  font-family:var(--arabic);
+  font-size:25px;
+  font-weight:400;
+  margin:0 0 5px;
+  color:#7c5e37;
+}
+.event p{margin:4px 0;color:#927b5a;font-size:14px}
+.event .event-time{font-family:var(--serif);font-size:18px;color:#a17f4b}
+
+/* =========================================================
+   11. LOCATION
+   ========================================================= */
+.map-frame{
+  margin:25px auto;
+  width:min(100%,720px);
+  height:350px;
+  border:8px solid rgba(255,255,255,.65);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  background:#eadcc0;
+}
+.map-frame iframe{width:100%;height:100%;border:0}
+.location-card{
+  text-align:center;
+  padding:20px;
+}
+.location-name{
+  font-family:var(--arabic);
+  font-size:30px;
+  color:#7e6036;
+}
+.location-address{color:#957c5a;margin:8px auto 22px}
+
+/* =========================================================
+   12. ACTION BUTTONS
+   ========================================================= */
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  margin-top:22px;
+}
+.action-btn{
+  border:1px solid var(--gold);
+  background:transparent;
+  color:#856536;
+  padding:12px 20px;
+  border-radius:999px;
+  transition:.3s ease;
+}
+.action-btn:hover{
+  background:var(--gold);
+  color:white;
+  transform:translateY(-2px);
+}
+.action-btn.primary{
+  background:linear-gradient(135deg,#b28b49,#8d682e);
+  color:white;
+}
+
+/* =========================================================
+   13. WISHES
+   ========================================================= */
+.wishes{
+  display:grid;
+  gap:12px;
+  max-width:640px;
+  margin:auto;
+}
+.wish{
+  padding:20px 22px;
+  border:1px solid rgba(176,138,67,.3);
+  background:rgba(255,255,255,.3);
+  font-family:var(--arabic);
+  font-size:18px;
+  text-align:center;
+  color:#7c684d;
+  opacity:0;
+  transform:translateY(25px);
+  transition:1s;
+}
+.revealed .wish{opacity:1;transform:none}
+.revealed .wish:nth-child(2){transition-delay:.15s}
+.revealed .wish:nth-child(3){transition-delay:.3s}
+
+/* =========================================================
+   14. RSVP
+   ========================================================= */
+.rsvp-form{
+  max-width:600px;
+  margin:auto;
+  padding:35px;
+  border:1px solid rgba(176,138,67,.5);
+  background:rgba(255,255,255,.32);
+}
+.form-group{margin-bottom:16px}
+.form-group label{
+  display:block;
+  margin-bottom:7px;
+  color:#806746;
+  font-size:13px;
+}
+.form-group input,.form-group select{
+  width:100%;
+  padding:13px 15px;
+  border:1px solid rgba(176,138,67,.35);
+  background:rgba(255,255,255,.65);
+  color:#6c5a43;
+  outline:0;
+  border-radius:4px;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold)}
+.attendance{
+  display:flex;
+  gap:10px;
+}
+.attendance label{
+  flex:1;
+  border:1px solid rgba(176,138,67,.35);
+  padding:12px;
+  text-align:center;
+  cursor:pointer;
+  color:#7b6648;
+  background:rgba(255,255,255,.45);
+}
+.attendance input{display:none}
+.attendance label:has(input:checked){
+  background:#b08a43;
+  color:white;
+}
+
+/* =========================================================
+   15. FINAL
+   ========================================================= */
+.final{
+  min-height:90vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+}
+.final-title{
+  font-family:var(--serif);
+  font-size:clamp(60px,11vw,100px);
+  color:#87683e;
+  font-weight:400;
+}
+.final p{
+  font-family:var(--arabic);
+  font-size:20px;
+  line-height:2;
+  color:#8e7859;
+}
+.final-names{
+  font-family:var(--arabic);
+  font-size:40px;
+  color:#7d6037;
+}
+.with-love{
+  font-family:var(--serif);
+  letter-spacing:4px;
+  color:#a08152;
+}
+
+/* =========================================================
+   16. FLOATING CONTROLS
+   ========================================================= */
+.music-toggle{
+  position:fixed;
+  z-index:80;
+  left:18px;
+  bottom:18px;
+  width:48px;height:48px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.8);
+  background:rgba(126,94,46,.88);
+  color:#fff;
+  box-shadow:0 8px 25px rgba(70,48,18,.25);
+}
+.music-toggle.playing{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.floating-nav{
+  position:fixed;
+  z-index:70;
+  bottom:18px;
+  right:50%;
+  transform:translateX(50%);
+  display:flex;
+  gap:3px;
+  padding:5px;
+  border:1px solid rgba(176,138,67,.35);
+  background:rgba(255,249,235,.86);
+  backdrop-filter:blur(15px);
+  border-radius:999px;
+  box-shadow:0 10px 30px rgba(75,53,23,.12);
+}
+.floating-nav a{
+  padding:7px 10px;
+  border-radius:999px;
+  font-size:11px;
+  color:#7d674a;
+}
+.floating-nav a:hover{background:#e7d3a9}
+
+.top-btn{
+  position:fixed;
+  z-index:70;
+  right:18px;
+  bottom:18px;
+  width:42px;height:42px;
+  border-radius:50%;
+  border:1px solid rgba(176,138,67,.5);
+  background:rgba(255,250,239,.9);
+  color:#8b6a3d;
+  opacity:0;
+  pointer-events:none;
+  transition:.3s;
+}
+.top-btn.visible{opacity:1;pointer-events:auto}
+
+/* =========================================================
+   17. LIGHTBOX
+   ========================================================= */
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:300;
+  display:none;
+  place-items:center;
+  background:rgba(29,22,13,.9);
+  padding:25px;
+}
+.lightbox.open{display:grid}
+.lightbox img{
+  max-width:92vw;
+  max-height:84vh;
+  object-fit:contain;
+  box-shadow:0 20px 70px rgba(0,0,0,.5);
+}
+.lightbox button{
+  position:absolute;
+  border:0;
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  width:44px;height:44px;
+  border-radius:50%;
+}
+.lb-close{top:20px;right:20px}
+.lb-prev{left:20px;top:50%;transform:translateY(-50%)}
+.lb-next{right:20px;top:50%;transform:translateY(-50%)}
+
+/* =========================================================
+   18. REVEAL ANIMATIONS
+   ========================================================= */
+.reveal{
+  opacity:0;
+  transform:translateY(35px);
+  filter:blur(4px);
+  transition:opacity 1s ease,transform 1s ease,filter 1s ease;
+}
+.reveal.show{
+  opacity:1;
+  transform:none;
+  filter:none;
+}
+.zoom-reveal{
+  opacity:0;
+  transform:scale(.94);
+  transition:1.2s ease;
+}
+.zoom-reveal.show{opacity:1;transform:scale(1)}
+
+@media(max-width:720px){
+  section{padding:85px 18px;min-height:auto}
+  .hero{min-height:100svh}
+  .story-grid{grid-template-columns:1fr}
+  .story-photo{min-height:360px}
+  .countdown{grid-template-columns:repeat(2,1fr);max-width:420px}
+  .info-item{border-right:0;border-bottom:1px solid rgba(176,138,67,.22)}
+  .info-item:last-child{border-bottom:0}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery-item:nth-child(n){grid-column:span 1;grid-row:span 1;min-height:160px}
+  .gallery-item:first-child{grid-column:span 2;min-height:270px}
+  .floating-nav{max-width:calc(100vw - 90px);overflow:auto}
+  .floating-nav a{white-space:nowrap;padding:7px 8px;font-size:10px}
+  .top-btn{bottom:74px}
+  .music-toggle{bottom:74px}
+  .invitation-card{min-height:78svh}
+  .flower-cluster{transform:scale(.7)}
+}
+@media(max-width:430px){
+  .invitation-card{padding:55px 18px 35px}
+  .intro-names{font-size:52px}
+  .rsvp-form{padding:24px 18px}
+  .attendance{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body class="locked">
+
+<!-- =========================================================
+     AUDIO
+     ضع ملف Olivia Dean - So Easy (To Fall In Love) محليًا
+     باسم music.mp3 بجانب index.html.
+     ========================================================= -->
+<audio id="weddingMusic" preload="auto" loop>
+  <source src="Olivia Dean - So Easy (To Fall In Love).mp3" type="audio/mpeg">
+</audio>
+
+<!-- =========================================================
+     INTRO COVER
+     ========================================================= -->
+<div id="intro" aria-label="دعوة الزفاف">
+  <div class="intro-blur"></div>
+
+  <div class="invitation-card">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-tr">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-bl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-br">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+
+    <div class="gold-arch"></div>
+
+    <div class="intro-card-label">Wedding Invitation</div>
+    <h1 class="intro-names">
+      <span id="introGroom">محمد </span>
+      <div class="intro-amp">&amp;</div>
+      <span id="introBride">أسيل</span>
+    </h1>
+    <div class="intro-date" id="introDate">يوم السبت ١٥/ ٨</div>
+    <div class="intro-note">بدعوة كريمة</div>
+
+    <button class="open-btn" id="openInvitation" aria-label="فتح الدعوة">
+      فتح الدعوة <span>↓</span>
+    </button>
+  </div>
+</div>
+
+<!-- =========================================================
+     MAIN SITE
+     ========================================================= -->
+<main class="site">
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-tr">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-bl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-br">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+
+    <div class="section-inner hero-content">
+      <div class="hero-kicker reveal">بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيمِ</div>
+      <h1 class="hero-names reveal">
+        <span id="heroGroom">محمد</span>
+        <div class="hero-amp">&amp;</div>
+        <span id="heroBride">أسيل</span>
+      </h1>
+      <div class="ornament reveal"><span>✦</span></div>
+      <div class="hero-sub reveal">WEDDING INVITATION</div>
+    </div>
+    <div class="scroll-hint">SCROLL</div>
+  </section>
+
+  <!-- DETAILS -->
+  <section id="details">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-br">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+
+    <div class="section-inner">
+      <div class="eyebrow reveal">Save The Date</div>
+      <h2 class="section-title reveal">موعدنا مع الفرح</h2>
+      <div class="ornament reveal"><span>❧</span></div>
+
+      <div class="details-box zoom-reveal">
+        <div class="date-large" id="dateNumber">15</div>
+        <div class="date-month" id="dateMonth">آب 2026</div>
+        <div class="date-day" id="dateDay">Saturday</div>
+
+        <div class="info-row">
+          <div class="info-item">
+            <strong id="eventTime">8:30pm - 10:30pm</strong>
+            <span>الساعة</span>
+          </div>
+          <div class="info-item">
+            <strong id="eventVenue">قصر النخيل</strong>
+            <span>المكان</span>
+            <span>قصر النخيل</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="countdown reveal" id="countdown">
+        <div class="count-item"><span class="count-num" id="days">0</span><span class="count-label">DAYS</span></div>
+        <div class="count-item"><span class="count-num" id="hours">0</span><span class="count-label">HOURS</span></div>
+        <div class="count-item"><span class="count-num" id="minutes">0</span><span class="count-label">MINUTES</span></div>
+        <div class="count-item"><span class="count-num" id="seconds">0</span><span class="count-label">SECONDS</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Our Story</div>
+      <h2 class="section-title reveal">قصتنا</h2>
+      <div class="ornament reveal"><span>❦</span></div>
+
+     <div class="story-grid">
+  <div class="story-photo zoom-reveal">
+    <img src="photo1.jpg" alt="صورة العروسين">
+  </div>
+
+  <div class="story-text reveal">
+    <div class="quote">"Two hearts, one beautiful journey."</div>
+    <p>
+      بدأت الحكاية بلقاء، ثم كبرت الأيام بالمحبة،
+      حتى أصبح لكل لحظة معنى أجمل.
+      واليوم نحتفل ببداية فصل جديد من حياتنا،
+      ونفرح بوجودكم معنا في أجمل أيامنا.
+    </p>
+  </div>
+</div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallerySection">
+    <div class="flower-cluster flower-br">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Memories</div>
+      <h2 class="section-title reveal">من أجمل الذكريات</h2>
+      <div class="ornament reveal"><span>✦</span></div>
+
+      <!--
+        استبدلي الصور التالية بأسماء ملفاتك:
+        couple-main.jpg
+        photo1.jpg
+        photo2.jpg
+        photo3.jpg
+        photo4.jpg
+        photo5.jpg
+      -->
+      <div class="gallery reveal" id="gallery">
+        <button class="gallery-item" data-index="0" aria-label="فتح الصورة">
+          <img src="photo6.jpg" alt="العروسين">
+          <span class="gallery-caption">محمد &amp; أسيل</span>
+        </button>
+        <button class="gallery-item" data-index="1" aria-label="فتح الصورة">
+          <img src="photo1.jpg" alt="ذكرى من العروسين">
+          <span class="gallery-caption">Our Memory</span>
+        </button>
+        <button class="gallery-item" data-index="2" aria-label="فتح الصورة">
+          <img src="photo2.jpg" alt="ذكرى من العروسين">
+          <span class="gallery-caption">Together</span>
+        </button>
+        <button class="gallery-item" data-index="3" aria-label="فتح الصورة">
+          <img src="photo3.jpg" alt="ذكرى من العروسين">
+          <span class="gallery-caption">Love</span>
+        </button>
+        <button class="gallery-item" data-index="4" aria-label="فتح الصورة">
+          <img src="photo4.jpg" alt="ذكرى من العروسين">
+          <span class="gallery-caption">Forever</span>
+        </button>
+        <button class="gallery-item" data-index="5" aria-label="فتح الصورة">
+          <img src="photo5.jpg" alt="ذكرى من العروسين">
+          <span class="gallery-caption">Our Story</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">The Celebration</div>
+      <h2 class="section-title reveal">برنامج اليوم</h2>
+      <div class="ornament reveal"><span>❧</span></div>
+
+      <div class="events">
+        <article class="event reveal">
+          <div class="event-icon">♡</div>
+          <div>
+            <h3>مراسم الزفاف</h3>
+            <div class="event-time">20:30</div>
+            <p id="eventLocationText">قصر النخيل</p>
+          </div>
+        </article>
+
+        <article class="event reveal">
+          <div class="event-icon">✦</div>
+          <div>
+            <h3>الاستقبال</h3>
+            <div class="event-time">بعد مراسم الزفاف</div>
+            <p>نلتقي لنحتفل معًا</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location">
+    <div class="flower-cluster flower-tr">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">Location</div>
+      <h2 class="section-title reveal">مكان اللقاء</h2>
+      <div class="ornament reveal"><span>⌖</span></div>
+
+      <div class="location-card reveal">
+        <div class="location-name" id="venueName">قصر النخيل</div>
+        <div class="location-address" id="venueAddress">قصر النخيل</div>
+
+        <!--
+          يمكنك لاحقًا استبدال رابط الخريطة هنا.
+          هذا الـ iframe يستخدم بحث Google Maps بالاسم والعنوان.
+        -->
+        <div class="map-frame">
+          <iframe
+            id="mapFrame"
+            loading="lazy"
+            title="موقع حفل الزفاف"
+            src="https://www.google.com/maps/dir/%D8%B5%D8%A7%D9%84%D8%A9+%D9%82%D8%B5%D8%B1+%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84%D8%8C+GVMF%2BJFG%D8%8C+%D8%A5%D9%8A%D8%AF%D9%88%D9%86%E2%80%AD/%D8%B5%D8%A7%D9%84%D8%A9+%D9%82%D8%B5%D8%B1+%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84%D8%8C+GVMF%2BJFG%D8%8C+%D8%A5%D9%8A%D8%AF%D9%88%D9%86%E2%80%AD/@32.5353472,35.8413707,14z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x151c766079df9b4b:0x46a9b413799b0851!2m2!1d35.8737031!2d32.5340625!1m5!1m1!1s0x151c766079df9b4b:0x46a9b413799b0851!2m2!1d35.8737031!2d32.5340625?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D">
+          </iframe>
+        </div>
+
+        <div class="actions">
+          <a id="mapsButton" class="action-btn primary" href="#" target="_blank" rel="noopener">فتح الموقع</a>
+          <button class="action-btn" id="calendarBtn">إضافة إلى التقويم</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WISHES -->
+  <section id="wishes">
+    <div class="flower-cluster flower-bl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">With Love</div>
+      <h2 class="section-title reveal">رسائل المحبة</h2>
+      <div class="ornament reveal"><span>♡</span></div>
+
+      <div class="wishes reveal" id="wishesBox">
+        <div class="wish">اللهم بارك لهما وبارك عليهما واجمع بينهما في خير.</div>
+        <div class="wish">Two hearts, one beautiful journey.</div>
+        <div class="wish">وجودكم معنا يجعل فرحتنا أجمل.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="section-inner">
+      <div class="eyebrow reveal">RSVP</div>
+      <h2 class="section-title reveal">تأكيد الحضور</h2>
+      <div class="ornament reveal"><span>✦</span></div>
+
+      <p class="reveal" style="text-align:center;color:#887255">
+        هل ستشاركوننا فرحتنا في هذا اليوم المميز؟
+      </p>
+
+      <form class="rsvp-form reveal" id="rsvpForm">
+        <div class="form-group">
+          <label for="guestName">الاسم</label>
+          <input id="guestName" required placeholder="اكتب اسمك">
+        </div>
+
+        <div class="form-group">
+          <label for="guestCount">عدد الضيوف</label>
+          <select id="guestCount">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>الحضور</label>
+          <div class="attendance">
+            <label>
+              <input type="radio" name="attendance" value="accept" checked>
+              سأحضر بكل سرور
+            </label>
+            <label>
+              <input type="radio" name="attendance" value="decline">
+              أعتذر عن الحضور
+            </label>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="action-btn primary" type="submit">إرسال عبر WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section class="final" id="final">
+    <div class="flower-cluster flower-tl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-tr">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-bl">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+    <div class="flower-cluster flower-br">
+      <i class="leaf"></i><i class="leaf"></i><i class="leaf"></i><i class="leaf"></i>
+    </div>
+
+    <div class="section-inner">
+      <div class="ornament reveal"><span>❦</span></div>
+      <div class="final-title reveal">Thank You</div>
+      <p class="reveal">We can't wait to celebrate with you.</p>
+      <div class="final-names reveal">
+        <span id="finalGroom">محمد</span>
+        &amp;
+        <span id="finalBride">أسيل</span>
+      </div>
+      <div class="with-love reveal">WITH LOVE · <span id="finalYear">2027</span></div>
+      <div class="actions reveal">
+        <button class="action-btn" id="backTop">↑ العودة إلى البداية</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FLOATING MUSIC -->
+<button class="music-toggle" id="musicToggle" aria-label="تشغيل أو إيقاف الموسيقى" title="Music">♪</button>
+
+<!-- FLOATING NAV -->
+<nav class="floating-nav" aria-label="التنقل">
+  <a href="#home">الرئيسية</a>
+  <a href="#story">قصتنا</a>
+  <a href="#gallerySection">الصور</a>
+  <a href="#details">التفاصيل</a>
+  <a href="#location">الموقع</a>
+  <a href="#rsvp">RSVP</a>
+</nav>
+
+<button class="top-btn" id="topBtn" aria-label="العودة للأعلى">↑</button>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معرض الصور">
+  <button class="lb-close" id="lbClose" aria-label="إغلاق">×</button>
+  <button class="lb-prev" id="lbPrev" aria-label="الصورة السابقة">‹</button>
+  <img id="lbImage" src="" alt="صورة من معرض الزفاف">
+  <button class="lb-next" id="lbNext" aria-label="الصورة التالية">›</button>
+</div>
+
+<script>
+/* =========================================================
+   CENTRAL CONFIGURATION
+   عدّلي معلومات العرس من هنا فقط.
+   ========================================================= */
+const weddingData = {
+  bride: "أسيل",
+  groom: "محمد ",
+
+  // التاريخ الظاهر في الدعوة
+  dateISO: "2026-08-15T20:30:00",
+  dateNumber: "15",
+  monthArabic: "آب 2026",
+  dayEnglish: "SATURDAY",
+  year: "2026",
+
+  // وقت الحفل
+  time: "20:30 - 22:30",
+
+  // المكان
+  venue: "قصر النخيل",
+  address: "قصر النخيل",
+
+  // رابط Google Maps
+  mapsUrl: "https://www.google.com/maps/dir/%D8%B5%D8%A7%D9%84%D8%A9+%D9%82%D8%B5%D8%B1+%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84%D8%8C+GVMF%2BJFG%D8%8C+%D8%A5%D9%8A%D8%AF%D9%88%D9%86%E2%80%AD/%D8%B5%D8%A7%D9%84%D8%A9+%D9%82%D8%B5%D8%B1+%D8%A7%D9%84%D9%86%D8%AE%D9%8A%D9%84%D8%8C+GVMF%2BJFG%D8%8C+%D8%A5%D9%8A%D8%AF%D9%88%D9%86%E2%80%AD/@32.5353472,35.8413707,14z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x151c766079df9b4b:0x46a9b413799b0851!2m2!1d35.8737031!2d32.5340625!1m5!1m1!1s0x151c766079df9b4b:0x46a9b413799b0851!2m2!1d35.8737031!2d32.5340625?entry=ttu&g_ep=EgoyMDI2MDgwNS4xIKXMDSoASAFQAw%3D%3D",
+  
+
+  // رقم WhatsApp بصيغة دولية بدون +
+  whatsapp: "962776241375",
+
+  // الموسيقى المحلية
+  music: "Olivia Dean - So Easy (To Fall In Love).mp3"
+};
+
+/* =========================================================
+   BASIC DATA BINDING
+   ========================================================= */
+const $ = (selector) => document.querySelector(selector);
+
+const ids = {
+  introGroom: "introGroom",
+  introBride: "introBride",
+  heroGroom: "heroGroom",
+  heroBride: "heroBride",
+  finalGroom: "finalGroom",
+  finalBride: "finalBride",
+  introDate: "introDate",
+  dateNumber: "dateNumber",
+  dateMonth: "dateMonth",
+  dateDay: "dateDay",
+  eventTime: "eventTime",
+  eventVenue: "eventVenue",
+  eventLocationText: "eventLocationText",
+  venueName: "venueName",
+  venueAddress: "venueAddress",
+  finalYear: "finalYear"
+};
+
+document.getElementById(ids.introGroom).textContent = weddingData.groom;
+document.getElementById(ids.introBride).textContent = weddingData.bride;
+document.getElementById(ids.heroGroom).textContent = weddingData.groom;
+document.getElementById(ids.heroBride).textContent = weddingData.bride;
+document.getElementById(ids.finalGroom).textContent = weddingData.groom;
+document.getElementById(ids.finalBride).textContent = weddingData.bride;
+document.getElementById(ids.introDate).textContent = "يوم السبت ١٥/ ٨";
+document.getElementById(ids.dateNumber).textContent = weddingData.dateNumber;
+document.getElementById(ids.dateMonth).textContent = weddingData.monthArabic;
+document.getElementById(ids.dateDay).textContent = weddingData.dayEnglish;
+document.getElementById(ids.eventTime).textContent = weddingData.time;
+document.getElementById(ids.eventVenue).textContent = weddingData.venue;
+document.getElementById(ids.eventLocationText).textContent = weddingData.venue;
+document.getElementById(ids.venueName).textContent = weddingData.venue;
+document.getElementById(ids.venueAddress).textContent = weddingData.address;
+document.getElementById(ids.finalYear).textContent = weddingData.year;
+
+const mapsButton = document.getElementById("mapsButton");
+mapsButton.href = weddingData.mapsUrl;
+
+const mapFrame = document.getElementById("mapFrame");
+mapFrame.src = `https://www.google.com/maps?q=${encodeURIComponent(weddingData.venue + " " + weddingData.address)}&output=embed`;
+
+/* =========================================================
+   INTRO + MUSIC
+   ========================================================= */
+const intro = document.getElementById("intro");
+const openInvitation = document.getElementById("openInvitation");
+const music = document.getElementById("weddingMusic");
+const musicToggle = document.getElementById("musicToggle");
+
+let musicPlaying = false;
+
+async function startMusic(){
+  try{
+    music.src = weddingData.music;
+    await music.play();
+    musicPlaying = true;
+    musicToggle.classList.add("playing");
+  }catch(error){
+    // المتصفح قد يمنع التشغيل أو قد لا يكون music.mp3 موجودًا بعد.
+    musicPlaying = false;
+    musicToggle.classList.remove("playing");
+    console.info("Music requires a local music.mp3 file and a user interaction.");
+  }
+}
+
+openInvitation.addEventListener("click", async () => {
+  await startMusic();
+  intro.classList.add("hidden");
+  document.body.classList.remove("locked");
+
+  setTimeout(() => {
+    document.querySelectorAll("#home .reveal").forEach(el => el.classList.add("show"));
+  }, 450);
+});
+
+musicToggle.addEventListener("click", async () => {
+  if(music.paused){
+    await startMusic();
+  }else{
+    music.pause();
+    musicPlaying = false;
+    musicToggle.classList.remove("playing");
+  }
+});
+
+/* =========================================================
+   COUNTDOWN
+   ========================================================= */
+const weddingDate = new Date(weddingData.dateISO);
+
+function updateCountdown(){
+  const now = new Date();
+  let diff = weddingDate - now;
+
+  if(diff <= 0){
+    document.getElementById("countdown").innerHTML =
+      '<div style="grid-column:1/-1;text-align:center;font-family:var(--arabic);font-size:28px;color:#8a693d;padding:20px">Today is the day! ♡</div>';
+    return;
+  }
+
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  $("#days").textContent = days;
+  $("#hours").textContent = String(hours).padStart(2,"0");
+  $("#minutes").textContent = String(minutes).padStart(2,"0");
+  $("#seconds").textContent = String(seconds).padStart(2,"0");
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* =========================================================
+   REVEAL ON SCROLL
+   ========================================================= */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+
+      if(entry.target.id === "wishesBox"){
+        entry.target.classList.add("revealed");
+      }
+    }
+  });
+},{threshold:.14});
+
+document.querySelectorAll(".reveal,.zoom-reveal").forEach(el => observer.observe(el));
+
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+const galleryImages = Array.from(document.querySelectorAll(".gallery-item img"))
+  .map(img => img.getAttribute("src"));
+
+const lightbox = document.getElementById("lightbox");
+const lbImage = document.getElementById("lbImage");
+let currentImage = 0;
+
+function openLightbox(index){
+  currentImage = index;
+  lbImage.src = galleryImages[currentImage];
+  lightbox.classList.add("open");
+  document.body.classList.add("locked");
+}
+
+function closeLightbox(){
+  lightbox.classList.remove("open");
+  if(intro.classList.contains("hidden")) document.body.classList.remove("locked");
+}
+
+function showImage(index){
+  currentImage = (index + galleryImages.length) % galleryImages.length;
+  lbImage.src = galleryImages[currentImage];
+}
+
+document.querySelectorAll(".gallery-item").forEach(item => {
+  item.addEventListener("click", () => openLightbox(Number(item.dataset.index)));
+});
+
+$("#lbClose").addEventListener("click", closeLightbox);
+$("#lbPrev").addEventListener("click", () => showImage(currentImage - 1));
+$("#lbNext").addEventListener("click", () => showImage(currentImage + 1));
+
+lightbox.addEventListener("click",(e)=>{
+  if(e.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown",(e)=>{
+  if(!lightbox.classList.contains("open")) return;
+  if(e.key === "Escape") closeLightbox();
+  if(e.key === "ArrowLeft") showImage(currentImage - 1);
+  if(e.key === "ArrowRight") showImage(currentImage + 1);
+});
+
+/* =========================================================
+   ADD TO CALENDAR - creates .ics file
+   ========================================================= */
+function pad(n){return String(n).padStart(2,"0")}
+
+function toICSDate(date){
+  return date.getUTCFullYear() +
+    pad(date.getUTCMonth()+1) +
+    pad(date.getUTCDate()) + "T" +
+    pad(date.getUTCHours()) +
+    pad(date.getUTCMinutes()) +
+    pad(date.getUTCSeconds()) + "Z";
+}
+
+document.getElementById("calendarBtn").addEventListener("click",()=>{
+  const start = new Date(weddingData.dateISO);
+  const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Mahdi Salma Wedding//EN",
+    "BEGIN:VEVENT",
+    `UID:${Date.now()}@mahdi-salma-wedding`,
+    `DTSTAMP:${toICSDate(new Date())}`,
+    `DTSTART:${toICSDate(start)}`,
+    `DTEND:${toICSDate(end)}`,
+    `SUMMARY:${weddingData.groom} & ${weddingData.bride} Wedding`,
+    `LOCATION:${weddingData.venue} - ${weddingData.address}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([ics],{type:"text/calendar;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "Mahdi-Salma-Wedding.ics";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+/* =========================================================
+   RSVP -> WHATSAPP
+   ========================================================= */
+document.getElementById("rsvpForm").addEventListener("submit",(e)=>{
+  e.preventDefault();
+
+  const name = $("#guestName").value.trim();
+  const guests = $("#guestCount").value;
+  const attendance = document.querySelector('input[name="attendance"]:checked').value;
+
+  const answer = attendance === "accept"
+    ? "سأحضر بكل سرور"
+    : "أعتذر عن الحضور";
+
+  const message =
+`السلام عليكم،
+تأكيد حضور لحفل زفاف ${weddingData.groom} & ${weddingData.bride}
+
+الاسم: ${name}
+عدد الضيوف: ${guests}
+الحضور: ${answer}
+
+التاريخ: ${weddingData.dateNumber} ${weddingData.monthArabic}
+الوقت: ${weddingData.time}`;
+
+  const cleanNumber = weddingData.whatsapp.replace(/\D/g,"");
+
+  if(!cleanNumber || cleanNumber.includes("XXXXXXXX")){
+    alert("يرجى وضع رقم WhatsApp الحقيقي داخل weddingData.whatsapp في JavaScript.");
+    return;
+  }
+
+  window.open(`https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`,"_blank");
+});
+
+/* =========================================================
+   BACK TO TOP
+   ========================================================= */
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll",()=>{
+  topBtn.classList.toggle("visible",window.scrollY > 600);
+});
+
+topBtn.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+document.getElementById("backTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+/* =========================================================
+   IMAGE FALLBACK
+   إذا لم تضع الصور بعد، تظهر خلفية أنيقة بدل الصورة المكسورة.
+   ========================================================= */
+document.querySelectorAll("img").forEach(img=>{
+  img.addEventListener("error",()=>{
+    img.style.background = "linear-gradient(135deg,#efe2c8,#d9c49a)";
+    img.style.objectFit = "cover";
+    img.removeAttribute("src");
+    img.alt = "ضع الصورة هنا";
+  });
+});
+</script>
+</body>
+</html>
